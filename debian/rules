@@ -1,0 +1,15 @@
+#!/usr/bin/make -f
+# osmo-banc-addition: the addition tree as is, into /opt/GSM/addition (the path the whole bench uses),
+# commands linked by debian/links. Nothing to build.
+REPO := addition
+DEST := debian/osmo-banc-addition/opt/GSM/$(REPO)
+
+%:
+	dh $@
+
+override_dh_auto_clean override_dh_auto_build override_dh_auto_test:
+	@:
+
+override_dh_auto_install:
+	install -d $(DEST)
+	tar --exclude=./debian --exclude=./dist --exclude=./.git --exclude=./.github --exclude=./.gitignore -cf - . | tar -C $(DEST) -xf -

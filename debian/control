@@ -1,0 +1,14 @@
+Source: osmo-banc-addition
+Section: misc
+Priority: optional
+Maintainer: bbaranoff <bastienbaranoff@hotmail.fr>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/bbaranoff/addition
+Rules-Requires-Root: no
+
+Package: osmo-banc-addition
+Architecture: all
+Depends: ${misc:Depends}, bash
+Description: Optional components installer of the GSM bench
+ The addition command: installs the optional parts of the bench.
