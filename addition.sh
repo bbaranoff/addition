@@ -66,6 +66,8 @@ CYAN='\033[0;36m'; BOLD='\033[1m'; NC='\033[0m'
 # services/, launch/, data/, build.sh) is the bench, osmo-operator: DIR is that tree
 # (OSMO_OPERATOR_ROOT, else the neighbour clone, else $GSM_ROOT/osmo-operator).
 HERE_ADD="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+# the tools of this module (tools/), before the old osmo-operator tree's
+outil_add() { if [ -f "$HERE_ADD/tools/$1" ]; then echo "$HERE_ADD/tools/$1"; else echo "$DIR/tools/$1"; fi; }
 if [ -n "${OSMO_OPERATOR_ROOT:-}" ]; then DIR="$OSMO_OPERATOR_ROOT"
 elif [ -x "$HERE_ADD/../osmo-operator/start-native.sh" ]; then DIR="$(cd "$HERE_ADD/../osmo-operator" && pwd)"
 else DIR="${GSM_ROOT:-/opt/GSM}/osmo-operator"; fi
@@ -1125,9 +1127,9 @@ fi
 # gnuarm, Magnetite C139, osmocom-bb-trx, Fernvale, SIMCom: tools/osmo-firmwares-install.sh.
 # osmocom-bb-trx pulls a Docker image: without the engine, --trx only installs the firmware.
 if [ "$DO_GNUARM$DO_MAGNETITE$DO_TRX$DO_CALFW$DO_FERNVALE$DO_SIMCOM" != "000000" ]; then
-    if [ -f "$DIR/tools/osmo-firmwares-install.sh" ]; then
+    if [ -f "$(outil_add osmo-firmwares-install.sh)" ]; then
         # shellcheck source=tools/osmo-firmwares-install.sh
-        . "$DIR/tools/osmo-firmwares-install.sh"
+        . "$(outil_add osmo-firmwares-install.sh)"
         export REPO="$DIR"
         [ "$DO_GNUARM" = "1" ]    && { osmo_gnuarm_install    || true; }
         [ "$DO_MAGNETITE" = "1" ] && { osmo_magnetite_install || true; }
@@ -1199,9 +1201,9 @@ fi
 # Shared with the ISO: tools/osmo-extras-install.sh, sourced here.
 if [ "$DO_EXTRAS" = "1" ]; then
     echo -e "${BOLD}== Jeux + media ==${NC}"
-    if [ -f "$DIR/tools/osmo-extras-install.sh" ]; then
+    if [ -f "$(outil_add osmo-extras-install.sh)" ]; then
         # shellcheck source=tools/osmo-extras-install.sh
-        . "$DIR/tools/osmo-extras-install.sh"
+        . "$(outil_add osmo-extras-install.sh)"
         osmo_extras_install
     else
         echo -e "  ${YELLOW}!${NC} tools/osmo-extras-install.sh introuvable"
